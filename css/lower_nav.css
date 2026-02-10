@@ -1,0 +1,38 @@
+#tabnav{
+    margin: 0;
+    padding: 0;
+    width: 600px;
+    
+}  
+    
+#tabnav li{
+    list-style: none;
+    display: inline-block;
+    border:1px solid #7f7f7f;
+    margin: 0;
+    padding: 2px;
+    width: 80px;
+    text-align: center;
+    margin-left:2px;
+    background-color: #6dad75;
+    color: #fff;
+
+}  
+
+#tabnav li a{
+    color:#fff;
+}
+    
+#tabnav li:first-child{
+     margin-left:0px;
+}
+
+#tabnav li:hover, #tabnav li.active{
+    cursor: pointer;
+    background-color: #d8d8d8;
+    color: #707070;
+}
+
+#tabnav li.active a{
+    color:#000000;
+}

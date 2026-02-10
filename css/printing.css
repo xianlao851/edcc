@@ -1,0 +1,108 @@
+
+.bold{
+	font-weight:bold;	
+}
+.header{
+	text-align:center;
+	font-size:12px;
+}
+.frmName{
+	text-align:center;
+	font-size:14px;
+	text-decoration:underline;
+}
+.frmName2{
+	text-align:center;
+	font-size:14px;
+}
+.details{
+	border-bottom:2px solid #000;
+}
+.content{
+	
+	border: 2px solid #000;
+
+}
+.marginIn{
+	padding-left:10px;
+	padding-right:10px;	
+}
+.floatRight{
+	float:right;
+}
+.floatLeft{
+	float:left;
+}
+.underline{
+	border-bottom:1px solid #000;
+}
+.clear{
+	clear:both;
+}
+.borderBottom{
+	border-bottom:2px solid #000;
+}
+.tblHeader{
+	/*text-transform:uppercase*/
+	text-align:center;
+	font-size:12px
+}	
+.tblHeader td{
+	border-bottom:1px solid #000;
+	border-top:1px solid #000;
+	border-right:1px solid #000;
+	padding-top:0;
+}
+.tblHeader td:last-child{
+	border-right:none;
+}
+.tableEquip td{
+	font-size:12px;
+}
+
+.tblfoot td{
+	border-bottom:1px solid #000;
+	border-top:1px solid #000;
+	border-right:1px solid #000;    
+}
+.tblfoot td:first-child{
+    border-top:none;
+}
+.tblfoot td:last-child{
+    border-right:none;
+}
+
+.iarDetails{
+
+	
+}
+.areAccountableContent{
+	font-size:14px;
+}
+
+.noteSmall{
+	font-size:8px;
+}
+
+.equipList td{
+	vertical-align:top;
+    border-right:1px solid;
+    border-bottom:1px solid;
+    font-size:10px;
+    overflow: hidden;
+}
+
+.equipList td:first-child{
+    border-left:none;
+}
+
+.equipList td:last-child{
+    border-right:none;
+}
+
+.inspection_team{
+	margin-left:2px;text-transform:uppercase;;
+}
+.chech{
+	border:1px solid; width:15px; height:15px; float:left
+}

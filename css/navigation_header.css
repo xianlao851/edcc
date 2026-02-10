@@ -1,0 +1,42 @@
+.logout{
+    color:#508352; 
+    text-decoration:none;
+}    
+.logout:hover{
+    color:#ccc;
+}   
+.navigation_links{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: inline;
+}
+    
+.navigation_links li{
+    display: inline;
+
+} 
+.navigation_links li:first-child{
+    margin-right: 10px;
+    margin-left: 0px;
+}
+.navigation_links li{
+    margin-left:30px;    
+}  
+
+.navigation_links li a{
+    color:#508352;
+    text-decoration: none; 
+ 
+} 
+
+.navigation_links li a#linkaupload:hover{
+    outline: none;
+    
+} 
+
+.navigation_links li a#linkaupload{
+    color:#fff;
+    outline-color: #fff;
+}
+

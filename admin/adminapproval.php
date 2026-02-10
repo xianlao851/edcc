@@ -1,0 +1,153 @@
+<?php
+session_start();
+if(!isset($_SESSION['userid']))
+header("Location: ../ ");
+?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>e-DCC</title>
+<link rel="icon" href="../icons/mmmh.png">
+    
+<link rel="stylesheet"  href="../css/navigation_header.css" />    
+<script type="text/javascript" src="../js/jquery-1.11.3.min.js"></script>
+    
+<script type="text/javascript"  src="../bootstrap/js/bootstrap.js"></script>
+<link rel="stylesheet"  href="../bootstrap/css/bootstrap.css" />    
+<link rel="stylesheet"  href="../css/pagination.css" />   
+<link rel="stylesheet"  href="../css/list_table.css" /> 
+<link rel="stylesheet"  href="../css/lower_nav.css" />     
+    
+<script type="text/javascript" >
+$(document).ready(function(){
+    
+    $(document).on("click",".pagination_list",function(){
+        var page = $(this).attr("val");
+        var searchVal = $('#search').val();
+        var loader = $(".view_office").html('<div style="padding:5px;" ><label style="color:#2c2c2c;" >Loading...</label></div>');
+        
+        if(isWhitespaceOrEmpty(searchVal)){
+            $.ajax({
+                type: "GET",
+                cache : false,
+                url: 'list_pagination.php',
+                data: { page:page },
+                dataType:"html"
+            }).done(function(response){
+                clearTimeout(setTimeout(loader, 10000));
+                $(".contentPanel").animate({ scrollTop: 0 }, 0);
+                $('html, body').animate({ scrollTop: 0 }, 0);
+                $(".contentPanel").html(response);//.fadeIn('slow');            
+            });             
+        }else{
+             $.ajax({
+                type: "GET",
+                cache : false,
+                url: 'list_pagination.php',
+                data: { page:page, search:'true', searchval:searchVal },
+                dataType:"html"
+            }).done(function(response){
+                clearTimeout(setTimeout(loader, 10000));
+                $(".contentPanel").animate({ scrollTop: 0 }, 0);
+                $('html, body').animate({ scrollTop: 0 }, 0);
+                $(".contentPanel").html(response);//.fadeIn('slow');            
+            });            
+        }
+
+        
+	});
+    
+    
+    $("#search").on("keydown", function(e){
+        if(e.keyCode == 13){
+            e.preventDefault();
+    
+            if(isWhitespaceOrEmpty($(this).val())){
+            }else{   
+                //window.open('index.php?search=true&selectOpt='+selectOpt+'&searchval='+encodeURIComponent($(this).val()),'_self');
+                //alert('asd');
+                $.ajax({
+                    type: "GET",
+                    cache : false,
+                    url: 'list_pagination.php',
+                    data: { search:'true', searchval:$(this).val() },                    
+                    dataType:"html",
+                       beforeSend: function(){
+                          //setting a timeout
+                          $('.contentPanel').html('<div style="height:200px;" >Loading...</div>');  
+                        }                     
+                }).done(function(response){
+                    //alert(response);
+                    //clearTimeout(setTimeout(loader, 10000));
+                    
+                    $(".contentPanel").animate({ scrollTop: 0 }, 0);
+                    $('html, body').animate({ scrollTop: 0 }, 0);
+                    $(".contentPanel").html(response);//.fadeIn('slow');            
+                });                
+            }
+            
+        }
+    });    
+    
+	
+});
+function btn_details(id){
+    
+    //var pge = $('.current').attr("val");
+	//window.open('../view/view.php?docid='+id+'&pge='+pge, '_self');
+    /*
+    var pageval   = $('.current').attr("val");
+    var searchVal = $('#search').val();
+
+    
+    if(isWhitespaceOrEmpty(searchVal)){
+     
+        window.open('../view/view.php?docid='+id+'&pge='+pageval+'&lactive=adm', '_self');
+
+    }else{
+        
+        window.open('../view/view.php?docid='+id+'&pge='+pageval+'&searchval='+searchVal+'&lactive=adm', '_self');
+        
+    }*/
+    window.open('../view/view.php?docid='+id+'&loc='+encodeURIComponent(window.location.href), '_self');
+    
+}
+function isWhitespaceOrEmpty(text) {
+   return !/[^\s]/.test(text);
+}
+function btn_forms(formid){
+    window.open('../edit/formview.php?formid='+formid, '_self');
+}    
+</script>  
+    
+<style>
+    #alink-approval{
+        cursor: pointer;
+    }    
+    #alink-approval:hover{
+        color:brown;
+    }       
+</style>    
+</head>
+
+    
+<body style="margin:0; padding:0; font-family:Arial; font-size:12px; background:#F5F5F5; " >
+    <div class="mainPanel" style="width:100%;" >
+        <?php 
+        include '../header2.php'; 
+        include '../connect.php';
+        $querypendingdocs = mysqli_query($db," SELECT COUNT(`docid`) as `totalnum` FROM `tbl_document` WHERE `status` = 'A' AND `admstatus` = 'P' ");
+        $result = mysqli_fetch_array($querypendingdocs, MYSQLI_ASSOC);
+        $numrows = $result['totalnum'];
+        
+        ?>
+        <div style="width:70%; margin:0 auto; " >
+        <div class="contentPanel" style="margin-top:3px; padding:10px; border:1px solid #ccc; background:#fff; ">
+            <?php include 'list_pagination.php'; ?> 
+        </div>
+        <?php include '../footer.php'; ?>    
+        </div>      
+    </div>    
+</body>
+</html>

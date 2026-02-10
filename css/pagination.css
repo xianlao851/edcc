@@ -1,0 +1,24 @@
+.pagin {
+}
+.pagin * {
+color:#0A7EC5;
+margin: 2px;
+}
+.pagin a{
+		border:solid 1px #537887;
+		text-decoration:none;
+		background:#FFFFFF;
+		padding:4px 10px;
+		font-size:.80em;
+		color:#618b9b;	
+}
+
+.pagin span, .pagin a:hover, .pagin a:active,.pagin span.current{
+		color:#FFFFFF;
+		background:#618b9b;
+		font-size:.80em;
+			
+}
+.pagin span,.current{
+	padding:5px 10px;
+}

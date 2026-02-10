@@ -1,0 +1,1 @@
+<input type="text" id="search" placeholder="Type here..." style="border:1px solid #ccc; width:300px; padding:3px;" />

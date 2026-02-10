@@ -1,0 +1,15 @@
+/*body {
+	font-size: 10px;;
+}
+
+table {
+	font-size: 1em;
+}*/
+
+
+.ui-datepicker { width: 10em; padding: .2em .2em 0; }
+.ui-datepicker .ui-datepicker-header { position:relative; padding:.2em 0; font-size:9px; }
+.ui-datepicker-calendar th, .ui-datepicker-calendar td{
+font-size:9px;
+}
+
